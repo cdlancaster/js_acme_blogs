@@ -247,7 +247,7 @@ async function initPage() {
 
 function initApp() {
     initPage();
-    const selectMenu = document.selectElementById('selectMenu');
+    const selectMenu = document.getElementById('selectMenu');
     selectMenu.addEventListener("change", selectMenuChangeEventHandler);
 }
 
