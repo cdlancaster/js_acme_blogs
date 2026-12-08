@@ -233,14 +233,18 @@ async function refreshPosts(posts) {
 }
 
 async function selectMenuChangeEventHandler(e) {
-    if(!e) return; 
-    if(e?.target) e.target.disabled = true;
-    const userId = Number(e?.target?.value) ? e.target.value : 1;
+    if (!e) return;
+    const selectMenu = document.getElementById("selectMenu");
+    if (selectMenu) selectMenu.disabled = true;
+
+    const userId = e?.target?.value || 1;
     const posts = await getUserPosts(userId);
     const refreshPostsArray = await refreshPosts(posts);
-    if(e?.target) e.target.disabled = false;
+
+    if (selectMenu) selectMenu.disabled = false;
     return [userId, posts, refreshPostsArray];
 }
+
 
 async function initPage() {
     const users = await getUsers();
