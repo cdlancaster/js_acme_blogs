@@ -58,16 +58,17 @@ function deleteChildElements(parentElement) {
 }
 
 function addButtonListeners() {
-    const main = document.querySelector("main");
-    const buttons = main.querySelectorAll('button');
-    if(buttons.length) { 
-        buttons.forEach((button) => {
-            const postId = button.dataset.postId; 
-            if(postId) {
-                button.addEventListener("click", function (e) {toggleComments(e, postId)});
-            };
-        });
-    };
+    
+    const buttons = document.querySelectorAll("main button");
+    if(!buttons.length) return buttons;  
+    
+    buttons.forEach((button) => {
+        const postId = button.dataset.postId; 
+        if(postId) {
+            button.addEventListener("click", function (e) {toggleComments(e, postId)});
+        };
+    });
+    
     return buttons; 
 }
 
