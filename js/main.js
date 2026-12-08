@@ -58,31 +58,33 @@ function deleteChildElements(parentElement) {
 }
 
 function addButtonListeners() {
-    
     const buttons = document.querySelectorAll("main button");
-    if(!buttons.length) return buttons;  
-    
+    if (!buttons.length) return buttons;
+
     buttons.forEach((button) => {
-        const postId = button.dataset.postId; 
-        if(postId) {
-            button.addEventListener("click", function (e) {toggleComments(e, postId)});
-        };
+        const postId = button.dataset.postId;
+        if (postId) {
+            button.clickHandler = function (e) {
+                toggleComments(e, postId);
+            };
+            button.addEventListener("click", button.clickHandler);
+        }
     });
-    
-    return buttons; 
+
+    return buttons;
 }
 
 function removeButtonListeners() {
-    const main = document.querySelector("main");
-    const buttons = main.querySelectorAll('button');
-    if(buttons.length > 0) {
-        buttons.forEach((button) => {
-            const postId = button.dataset.postId;
-            if(postId) {
-                button.removeEventListener("click", function (e) {toggleComments(e), postId}, false);
-            };
-        });
-    };
+    const buttons = document.querySelectorAll("main button");
+    if (!buttons.length) return buttons;
+
+    buttons.forEach((button) => {
+        const postId = button.dataset.postId;
+        if (postId && button.clickHandler) {
+            button.removeEventListener("click", button.clickHandler);
+        }
+    });
+
     return buttons;
 }
 
